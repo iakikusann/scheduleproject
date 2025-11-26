@@ -1,0 +1,98 @@
+<!--ベーステンプレートを適用する-->
+{% extends 'base.html' %}
+<!--ヘッダー情報のページタイトルを設定する-->
+{% block title %} Add {% endblock %}
+    {% block sid %}
+        <h1 class="visually-hidden">Sidebars</h1>
+        <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"/></svg>
+            <span class="fs-4">Sidebar</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            {% if user.is_authenticated %}
+            <!--ログイン中のメニュー-->
+            <li>
+            <a href="{% url 'schedule:index' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+                <svg class="bi me-2" width="16" height="16"><use xlink:href="#home"/></svg>
+                Home
+            </a>
+            </li>
+            <li class="nav-item">
+            <a href="{% url 'schedule:add' %}" class="nav-link active" aria-current="page">
+                <svg class="bi me-2" width="16" height="16"></svg>
+                イベントの追加
+            </a>
+            </li>
+            <li>
+            <a href="{% url 'schedule:mypage' %}" class="nav-link text-white sidebar-item" aria-current="page">
+                <svg class="bi me-2" width="16" height="16"><use xlink:href="#people-circle"/></svg>
+                プロフィール
+            </a>
+            </li>       
+            <li>
+            <a href="{% url 'schedule:question' %}" class="nav-link text-white">
+                <svg class="bi me-2" width="16" height="16"></svg>
+                お問い合わせ
+            </a>
+            </li>
+            <li>
+            <a href="{% url 'accounts:logout_lood' %}" class="nav-link text-white">
+                <svg class="bi me-2" width="16" height="16"></svg>
+                ログアウト
+            </a>
+            </li>
+            <hr>
+            {% else %}
+            <!--ログイン状態ではない場合のボタン-->
+            <section class="py-5 text-center container">
+            <div class="row py-lg-3">
+                <div class="col-lg-6 col-md-8 mx-auto">
+                    <!--ログイン状態ではない場合のボタン-->
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">今すぐサインアップ</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-secondary my-2">登録済みの方はログイン</a>
+                </div>
+            </div>
+            </section>
+            {% endif %}
+        </ul>
+    {% endblock %}
+
+    {% block schedule %}
+    <!--Bootstrapのグリッドシステム-->
+    <br>
+    <div class="col-md-8 ml-sm-auto col-lg-9 px-4 mt-4">
+        <!--行を配置-->
+        <div class="row">
+            <!--列の左右に余白offset-2を入れる-->
+            <div class="col offset-2">
+                <h2>イベントを追加</h2>
+                <!--ファイルをアップロードする場合はenctype="multipast/form-data"が必要-->
+                <form method="POST">
+                    {% csrf_token %}
+                    <table>
+                        <tr>
+                            <th>タイトル</th>
+                            <td>{{ form.title }}</td>
+                        </tr>
+                        <tr>
+                            <th>コメント</th>
+                            <td>{{ form.comment }}</td>
+                        </tr>
+                        <tr>
+                            <th>開始時間</th>
+                            <td>{{ form.start }}</td>
+                        </tr>
+                        <tr>
+                            <th>終了時間</th>
+                            <td>{{ form.end }}</td>
+                        </tr>
+                    </table>
+                    <hr>
+                    <button type="submit">追加する</button>
+                </form>
+            </div>
+        </div>
+        <a href="{% url 'schedule:index' %}" class="float-end">戻る</a>
+    </div>
+    {% endblock %}

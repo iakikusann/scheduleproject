@@ -1,0 +1,16 @@
+<!--ベーステンプレートを適用する-->
+{% extends 'base.html' %}
+<!--ヘッダー情報のページタイトルを設定する-->
+{% block title %}schedule management{% endblock %}
+
+    {% block contents %}    
+    {% endblock %}
+    
+    {% block sid %}
+        {% include "schedule_title.html" %}
+    {% endblock %}
+
+    {% block schedule %}
+        {% include "schedule_list.html" %}
+    {% endblock %}
+    

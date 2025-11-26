@@ -1,0 +1,43 @@
+{% if user.is_authenticated %}
+<!--ここまで削除-->
+
+<!--<div class="albam py-5 bg-light">から4個連続の</div>まで残す-->
+  <div class="col-md-8 ml-sm-auto col-lg-9 px-4 mt-4">
+    <!--Bootstrapのグリッドシステムを適用-->
+    <div class="container">
+      <!--行要素を配置-->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 g-3">
+        <!--レコードが格納されたobject_listからレコードを1行ずつrecordに取り出す-->
+        {% for record in object_list %}
+        <!--列要素を配置-->
+          <div class="col">
+            <div class="card shadow-sm">
+              <!--タイトルとボタンを出力するブロック-->
+              <div class="card-body">
+                <p class="card-text"><!--titleフィールドを出力-->{{record.title}}</p>
+                <p class="card-text">{{record.start}} / {{record.end}}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="btn-group">
+                    <!--詳細ページを表示するボタン-->
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="location.href='{% url 'schedule:schedule_detail' record.pk %}'">View</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--列要素ここまで-->
+          </div>
+        <!--forブロック終了-->
+        {% endfor %}
+          <!--8個連続の<div class="col">~</div>のブロックを削除-->
+
+          <!--3個連続の</div>を残してドキュメントの末尾まで削除-->
+          <!--行要素ここまで-->
+      </div>
+        <!--グリッドシステムここまで-->
+    </div>
+    <div class="mt-4">
+      {% include "pagination.html" %}
+    </div>
+  </div>
+  
+{% endif %}

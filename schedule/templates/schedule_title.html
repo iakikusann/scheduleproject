@@ -1,0 +1,58 @@
+  
+    <h1 class="visually-hidden">Sidebars</h1>
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"/></svg>
+        <span class="fs-4">Sidebar</span>
+      </a>
+      <hr>
+      <ul class="nav nav-pills flex-column mb-auto">
+        {% if user.is_authenticated %}
+        <!--ログイン中のメニュー-->
+        <li class="nav-item">
+          <a href="{% url 'schedule:index' %}" class="nav-link active" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"><use xlink:href="#home"/></svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'schedule:add' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"></svg>
+            イベントの追加
+          </a>
+        </li>        
+        <li>
+          <a href="{% url 'schedule:mypage' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"><use xlink:href="#people-circle"/></svg>
+            プロフィール
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'schedule:question' %}" class="nav-link text-white">
+            <svg class="bi me-2" width="16" height="16"></svg>
+            お問い合わせ
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'accounts:logout_lood' %}" class="nav-link text-white">
+              <svg class="bi me-2" width="16" height="16"></svg>
+              ログアウト
+          </a>
+        </li>
+        <hr>
+          {% else %}
+          <!--ログイン状態ではない場合のボタン-->
+          <section class="py-5 text-center container">
+          <div class="row py-lg-3">
+            <div class="col-lg-6 col-md-8 mx-auto">
+                <!--ログイン状態ではない場合のボタン-->
+                <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">今すぐサインアップ</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-secondary my-2">登録済みの方はログイン</a>
+            </div>
+          </div>
+          </section>
+          {% endif %}
+      </ul>
+
+
+      
+

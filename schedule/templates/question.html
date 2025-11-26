@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}mypage{% endblock %}
+
+{% block sid %}
+    <h1 class="visually-hidden">Sidebars</h1>
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+        <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"/></svg>
+        <span class="fs-4">Sidebar</span>
+      </a>
+      <hr>
+      <ul class="nav nav-pills flex-column mb-auto">
+        {% if user.is_authenticated %}
+        <!--ログイン中のメニュー-->
+        <li>
+          <a href="{% url 'schedule:index' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"><use xlink:href="#home"/></svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'schedule:add' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"></svg>
+            イベントの追加
+          </a>
+        </li>
+        <li>
+          <a href="{% url 'schedule:mypage' %}" class="nav-link text-white Sidebar-item" aria-current="page">
+            <svg class="bi me-2" width="16" height="16"><use xlink:href="#people-circle"/></svg>
+            プロフィール
+          </a>
+        </li>       
+        <li  class="nav-item">
+          <a href="{% url 'schedule:question' %}" class="nav-link active">
+            <svg class="bi me-2" width="16" height="16"></svg>
+            お問い合わせ
+          </a>
+        </li>
+        <li>
+        <a href="{% url 'accounts:logout_lood' %}" class="nav-link text-white">
+            <svg class="bi me-2" width="16" height="16"></svg>
+            ログアウト
+        </a>
+        </li>
+        <hr>
+          {% else %}
+          <!--ログイン状態ではない場合のボタン-->
+          <section class="py-5 text-center container">
+          <div class="row py-lg-3">
+            <div class="col-lg-6 col-md-8 mx-auto">
+                <!--ログイン状態ではない場合のボタン-->
+                <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">今すぐサインアップ</a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-secondary my-2">登録済みの方はログイン</a>
+            </div>
+          </div>
+          </section>
+          {% endif %}
+      </ul>
+{% endblock %}
+
+{% block schedule %}
+<div class="col-md-8 ml-sm-auto col-lg-9 px-4 mt-4">
+    <div class="mb-4"id="question">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <strong>連絡を取りたいですか？
+                            以下のフォームに記入してメッセージを送信してください。
+                            できるだけ早くご連絡します。</strong>
+                        {% if messages %}
+                        <ul class="list-unstyled" style="list-style: none;">
+                            {% for message in messages %}
+                                <li {% if message.tags %} class="{{ message.tags }}" {% endif %}>
+                                    {{ message }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    <div class="my-5">
+                        <form method="post">
+                            {% csrf_token %}
+                            {%for field in form%}
+                                <div class="form-floating">
+                                    <div class="form-group floating-label-form-group controls">
+                                    {{field.label_tag}}
+                                    {{field}}
+                                       <p class="help-block text-danger"></p>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                            <br>
+                            <button type="submit" class="btn btn-primary" id="sendMessageButton">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+</div>
+{% endblock %}
